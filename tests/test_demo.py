@@ -26,7 +26,10 @@ def test_offline_demo(tmp_path, monkeypatch):
     assert not app.state.cache_manager.enabled
 
     with TestClient(app) as client:
-        assert "Demo med fiktive profiler" in client.get("/").text
+        home = client.get("/").text
+        assert "Demo med fiktive profiler" in home
+        assert 'id="tryExampleBtn"' in home
+        assert "Prøv et eksempel" in home
         assert client.get("/static/app.js").status_code == 200
         analyzed = client.post(
             "/analyze-topic",

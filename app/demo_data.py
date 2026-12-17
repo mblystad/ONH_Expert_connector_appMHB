@@ -21,6 +21,54 @@ def load_demo_documents() -> dict[str, StaffDocument]:
             "Denne fiktive profilen viser undervisning om statistikk, "
             "utvalgsmetode og replikasjon i samfunnsvitenskap.",
         ),
+        (
+            "pedagogikk",
+            "Demoprofil C",
+            "Demofag: pedagogikk",
+            ["undervisning", "tilbakemelding", "vurdering"],
+            "I undervisningen kombineres formativ vurdering, korte faglige "
+            "tilbakemeldinger og tilpassede oppgaver for elever.",
+        ),
+        (
+            "nevrobiologi",
+            "Demoprofil D",
+            "Demofag: nevrobiologi",
+            ["hjerne", "synapse", "søvn"],
+            "Kildeteksten forklarer synaptisk plastisitet, kommunikasjon mellom "
+            "nerveceller og søvnens rolle i restitusjon.",
+        ),
+        (
+            "personvern",
+            "Demoprofil E",
+            "Demofag: dataetikk",
+            ["personvern", "samtykke", "dataminimering"],
+            "Profilens fiktive kurs dekker personvern, informert samtykke og "
+            "dataminimering ved behandling av digitale opplysninger.",
+        ),
+        (
+            "sosialpsykologi",
+            "Demoprofil F",
+            "Demofag: sosialpsykologi",
+            ["empati", "gruppepress", "prososial"],
+            "Fagområdet dekker empati, gruppepress, prososial atferd og hvorfor "
+            "mennesker hjelper hverandre i grupper.",
+        ),
+        (
+            "programmering",
+            "Demoprofil G",
+            "Demofag: programmering",
+            ["python", "programmering", "testing"],
+            "Denne profilen underviser i Python-programmering, enhetstesting, "
+            "versjonskontroll og automatisering av arbeidsflyt med skript.",
+        ),
+        (
+            "folkehelse",
+            "Demoprofil H",
+            "Demofag: folkehelse",
+            ["folkehelse", "forebygging", "levevaner"],
+            "Her beskrives forebygging, levevaner, helseatferd og planlegging av "
+            "folkehelsetiltak for ulike befolkningsgrupper.",
+        ),
     )
     documents = {}
     for slug, name, department, tags, text in records:

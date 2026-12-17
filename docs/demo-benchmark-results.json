@@ -1,0 +1,268 @@
+{
+  "corpus_profiles": 8,
+  "queries": 12,
+  "k": 3,
+  "keyword_hit_count": 8,
+  "embedding_model": {
+    "label": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "weights_sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b"
+  },
+  "embedding_hit_count": 11,
+  "cases": [
+    {
+      "id": "q01",
+      "query": "Hukommelse, oppmerksomhet og læring i klasserommet",
+      "expected": "psykologi",
+      "themes": [
+        "hukommelse",
+        "oppmerksomhet",
+        "læring",
+        "klasserommet"
+      ],
+      "keyword_top_3": [
+        "psykologi"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "psykologi",
+        "pedagogikk",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q02",
+      "query": "Hva får oss til å huske det vi nettopp har lært?",
+      "expected": "psykologi",
+      "themes": [
+        "hva",
+        "får",
+        "oss",
+        "huske",
+        "det",
+        "nettopp",
+        "lært"
+      ],
+      "keyword_top_3": [],
+      "keyword_hit": false,
+      "embedding_top_3": [
+        "psykologi",
+        "pedagogikk",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q03",
+      "query": "Replikasjon og utvalgsmetode i samfunnsvitenskap",
+      "expected": "metode",
+      "themes": [
+        "replikasjon",
+        "utvalgsmetode",
+        "samfunnsvitenskap"
+      ],
+      "keyword_top_3": [
+        "metode"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "metode",
+        "sosialpsykologi",
+        "folkehelse"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q04",
+      "query": "Andre skal kunne gjenta undersøkelsen og få samme resultat",
+      "expected": "metode",
+      "themes": [
+        "andre",
+        "kunne",
+        "gjenta",
+        "undersøkelsen",
+        "samme",
+        "resultat"
+      ],
+      "keyword_top_3": [],
+      "keyword_hit": false,
+      "embedding_top_3": [
+        "metode",
+        "pedagogikk",
+        "psykologi"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q05",
+      "query": "Formativ vurdering og tilbakemeldinger",
+      "expected": "pedagogikk",
+      "themes": [
+        "formativ",
+        "vurdering",
+        "tilbakemeldinger"
+      ],
+      "keyword_top_3": [
+        "pedagogikk"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "pedagogikk",
+        "metode",
+        "sosialpsykologi"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q06",
+      "query": "Hvordan gi eleven råd underveis før sluttkarakteren?",
+      "expected": "pedagogikk",
+      "themes": [
+        "hvordan",
+        "eleven",
+        "råd",
+        "underveis",
+        "før",
+        "sluttkarakteren"
+      ],
+      "keyword_top_3": [],
+      "keyword_hit": false,
+      "embedding_top_3": [
+        "pedagogikk",
+        "psykologi",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q07",
+      "query": "Synaptisk plastisitet og søvn",
+      "expected": "nevrobiologi",
+      "themes": [
+        "synaptisk",
+        "plastisitet",
+        "søvn"
+      ],
+      "keyword_top_3": [
+        "nevrobiologi"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "nevrobiologi",
+        "psykologi",
+        "folkehelse"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q08",
+      "query": "Hvordan sender hjernens celler signaler til hverandre?",
+      "expected": "nevrobiologi",
+      "themes": [
+        "hvordan",
+        "sender",
+        "hjernens",
+        "celler",
+        "signaler",
+        "hverandre"
+      ],
+      "keyword_top_3": [
+        "sosialpsykologi"
+      ],
+      "keyword_hit": false,
+      "embedding_top_3": [
+        "nevrobiologi",
+        "psykologi",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q09",
+      "query": "Ikke samle inn flere opplysninger om folk enn nødvendig",
+      "expected": "personvern",
+      "themes": [
+        "samle",
+        "inn",
+        "flere",
+        "opplysninger",
+        "folk",
+        "nødvendig"
+      ],
+      "keyword_top_3": [
+        "personvern"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "folkehelse",
+        "metode",
+        "sosialpsykologi"
+      ],
+      "embedding_hit": false
+    },
+    {
+      "id": "q10",
+      "query": "Empati, gruppepress og hjelpende atferd",
+      "expected": "sosialpsykologi",
+      "themes": [
+        "empati",
+        "gruppepress",
+        "hjelpende",
+        "atferd"
+      ],
+      "keyword_top_3": [
+        "sosialpsykologi"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "sosialpsykologi",
+        "folkehelse",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q11",
+      "query": "Python-skript med enhetstesting og versjonskontroll",
+      "expected": "programmering",
+      "themes": [
+        "python",
+        "skript",
+        "enhetstesting",
+        "versjonskontroll"
+      ],
+      "keyword_top_3": [
+        "programmering"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "programmering",
+        "pedagogikk",
+        "metode"
+      ],
+      "embedding_hit": true
+    },
+    {
+      "id": "q12",
+      "query": "Bedre levevaner og forebygging for hele befolkningen",
+      "expected": "folkehelse",
+      "themes": [
+        "bedre",
+        "levevaner",
+        "forebygging",
+        "hele",
+        "befolkningen"
+      ],
+      "keyword_top_3": [
+        "folkehelse"
+      ],
+      "keyword_hit": true,
+      "embedding_top_3": [
+        "folkehelse",
+        "sosialpsykologi",
+        "metode"
+      ],
+      "embedding_hit": true
+    }
+  ]
+}

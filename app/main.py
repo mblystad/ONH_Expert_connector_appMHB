@@ -139,7 +139,17 @@ def create_app(*, demo: bool = False, export_dir: Path | None = None) -> FastAPI
             if demo
             else "Finn interne eksperter med dokumenterte treff."
         )
-        return HTMLResponse(page.replace("<!-- MODE_NOTICE -->", notice))
+        example = (
+            '<button id="tryExampleBtn" class="btn-secondary" type="button" '
+            'data-topic="Hukommelse, oppmerksomhet og læring i klasserommet.">'
+            'Prøv et eksempel</button>'
+            if demo
+            else ""
+        )
+        return HTMLResponse(
+            page.replace("<!-- MODE_NOTICE -->", notice)
+            .replace("<!-- DEMO_EXAMPLE -->", example)
+        )
 
     if demo:
 
