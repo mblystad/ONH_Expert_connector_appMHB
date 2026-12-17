@@ -8,9 +8,10 @@ import logging
 from typing import Any, Literal, Sequence
 
 import httpx
-from fastapi import APIRouter, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
+from starlette.datastructures import UploadFile
 
 from .cache_manager import CacheManager
 from .config_loader import AppConfig
@@ -616,13 +617,21 @@ async def match(request: Request, payload: MatchRequest) -> MatchResponse:
     if not filtered_staff:
         return MatchResponse(results=[], total=0)
 
-    documents = await _fetch_staff_documents(
-        staff_profiles=filtered_staff,
-        fetch_utils=fetch_utils,
-        cache_manager=cache_manager,
-        max_pages=app_config.fetch.max_pages_per_staff,
-        memory_cache=getattr(state, "staff_document_cache", None),
-    )
+    demo_documents = getattr(state, "demo_documents", None)
+    if demo_documents is not None:
+        documents = [
+            doc
+            for doc in demo_documents.values()
+            if not payload.department or doc.profile.department == payload.department
+        ]
+    else:
+        documents = await _fetch_staff_documents(
+            staff_profiles=filtered_staff,
+            fetch_utils=fetch_utils,
+            cache_manager=cache_manager,
+            max_pages=app_config.fetch.max_pages_per_staff,
+            memory_cache=getattr(state, "staff_document_cache", None),
+        )
 
     if not documents:
         return MatchResponse(results=[], total=0)

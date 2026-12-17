@@ -13,16 +13,39 @@ Local-first tool that helps ONH teachers surface relevant colleagues for a cours
 
 See `ONH_Expert_Connector_Concept.txt` and `backend_analysis_process.md` for full functional specs, RAG backend flow, and UI guidance.
 
-## Getting started
+## Quick start: offline demo
 
-```bash
-python -m venv .venv  # run only to (re)create .venv
-source .venv/bin/activate
-pip install -r requirements.txt  # only run once
-uvicorn app.main:app --reload
+Use **Python 3.11 or 3.12** (the pinned NumPy version does not support newer
+Python releases). From a fresh clone, run:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-core.txt
+ONH_DEMO=1 .venv/bin/python -m uvicorn app.main:app
 ```
 
-The API serves the static UI from `app/static` at the root path.
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-core.txt
+$env:ONH_DEMO = "1"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
+```
+
+Open <http://127.0.0.1:8000/> and enter **hukommelse, oppmerksomhet og læring**.
+The app analyzes the topic, ranks fictional profiles, opens local citations,
+and lets you save and export a shortlist. Installing dependencies requires
+internet access; running this demo does not. It uses local keyword/TF-IDF
+matching rather than model-based retrieval or generation, does not read the
+staff corpus, and writes only demo outputs to `outputs/demo/`. No API key,
+GPU, Ollama, model weights, or prebuilt index is needed.
+
+For the full staff and model-backed RAG workflow, stop the demo and launch
+without `ONH_DEMO` (in PowerShell, run `Remove-Item Env:ONH_DEMO`). Install
+`requirements.txt` and follow the checklist below. The generated index is
+not part of a fresh checkout; model-based retrieval is enabled after you
+build it.
 
 ## Daily run checklist
 
@@ -73,7 +96,7 @@ The retriever defaults to `sentence-transformers/all-MiniLM-L6-v2` running on CU
 
 If you prefer Ollama for embeddings, set `embedding_model.backend` back to `ollama`, configure `endpoint`, and rebuild the index after the Ollama service is running (optionally with GPU acceleration).
 
-## Offline test scenario
+## Staff-index test scenario
 
 - The retriever reads passages from the local index in `data/index/` (run the index build step first).
 - Use `data/test_inputs/klinisk_psykologi_tema.txt` as a stable prompt: paste its text into the Tema field and optionally upload the same file (TXT is supported).
@@ -81,6 +104,8 @@ If you prefer Ollama for embeddings, set `embedding_model.backend` back to `olla
 - Clear the shortlist or rerun with other prompts as needed; cached fetch snapshots live under `data/offline_snapshots` and vector data under `data/index/`.
 
 ## Testing and linting
+
+The credential-free demo smoke test runs with `python -m pytest tests/test_demo.py -q`.
 
 ```bash
 pytest
