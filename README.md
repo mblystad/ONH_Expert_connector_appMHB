@@ -33,13 +33,17 @@ $env:ONH_DEMO = "1"
 .\.venv\Scripts\python.exe -m uvicorn app.main:app
 ```
 
-Open <http://127.0.0.1:8000/> and enter **hukommelse, oppmerksomhet og læring**.
-The app analyzes the topic, ranks fictional profiles, opens local citations,
-and lets you save and export a shortlist. Installing dependencies requires
-internet access; running this demo does not. It uses local keyword/TF-IDF
+Open <http://127.0.0.1:8000/> and click **Prøv et eksempel** to analyze a
+fictional topic and see ranked suggestions in one click. Each result shows a
+verbatim excerpt from its selected source when available. You can open the
+local source, view other citations, and save or export a shortlist.
+Installing dependencies requires internet access; running this demo does not.
+It uses local keyword/TF-IDF
 matching rather than model-based retrieval or generation, does not read the
 staff corpus, and writes only demo outputs to `outputs/demo/`. No API key,
-GPU, Ollama, model weights, or prebuilt index is needed.
+GPU, Ollama, model weights, or prebuilt index is needed. See the
+[12-query fictional retrieval benchmark](docs/demo-retrieval.md) for a separate
+comparison of keyword/TF-IDF and local model-backed retrieval.
 
 For the full staff and model-backed RAG workflow, stop the demo and launch
 without `ONH_DEMO` (in PowerShell, run `Remove-Item Env:ONH_DEMO`). Install

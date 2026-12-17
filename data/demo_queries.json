@@ -1,0 +1,14 @@
+[
+  {"id": "q01", "query": "Hukommelse, oppmerksomhet og læring i klasserommet", "expected": "psykologi"},
+  {"id": "q02", "query": "Hva får oss til å huske det vi nettopp har lært?", "expected": "psykologi"},
+  {"id": "q03", "query": "Replikasjon og utvalgsmetode i samfunnsvitenskap", "expected": "metode"},
+  {"id": "q04", "query": "Andre skal kunne gjenta undersøkelsen og få samme resultat", "expected": "metode"},
+  {"id": "q05", "query": "Formativ vurdering og tilbakemeldinger", "expected": "pedagogikk"},
+  {"id": "q06", "query": "Hvordan gi eleven råd underveis før sluttkarakteren?", "expected": "pedagogikk"},
+  {"id": "q07", "query": "Synaptisk plastisitet og søvn", "expected": "nevrobiologi"},
+  {"id": "q08", "query": "Hvordan sender hjernens celler signaler til hverandre?", "expected": "nevrobiologi"},
+  {"id": "q09", "query": "Ikke samle inn flere opplysninger om folk enn nødvendig", "expected": "personvern"},
+  {"id": "q10", "query": "Empati, gruppepress og hjelpende atferd", "expected": "sosialpsykologi"},
+  {"id": "q11", "query": "Python-skript med enhetstesting og versjonskontroll", "expected": "programmering"},
+  {"id": "q12", "query": "Bedre levevaner og forebygging for hele befolkningen", "expected": "folkehelse"}
+]

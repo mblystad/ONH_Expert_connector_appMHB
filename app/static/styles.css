@@ -284,6 +284,27 @@ input[type="file"]:focus {
   color: #30364a;
 }
 
+.result-evidence,
+.evidence-excerpt {
+  margin: 0;
+}
+
+.evidence-excerpt {
+  background: #f5f7fc;
+  border-left: 3px solid #758dc2;
+  padding: 0.7rem 1rem;
+}
+
+.evidence-excerpt figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.evidence-excerpt blockquote {
+  color: #30364a;
+  margin: 0.35rem 0 0;
+}
+
 .keyword-list {
   display: flex;
   flex-wrap: wrap;

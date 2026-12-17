@@ -6,6 +6,7 @@ const state = {
   },
   topicText: "",
   normalizedPreview: "",
+  analyzedTopic: "",
   themes: [],
   selectedDepartment: "",
   results: [],
@@ -28,6 +29,7 @@ const elements = {
   fileUpload: document.getElementById("fileUpload"),
   departmentFilter: document.getElementById("departmentFilter"),
   analyzeBtn: document.getElementById("analyzeBtn"),
+  tryExampleBtn: document.getElementById("tryExampleBtn"),
   themesChips: document.getElementById("themesChips"),
   addChipInput: document.getElementById("addChipInput"),
   addChipBtn: document.getElementById("addChipBtn"),
@@ -78,6 +80,9 @@ function setupListeners() {
   });
 
   elements.topicForm.addEventListener("submit", handleAnalyze);
+  elements.tryExampleBtn?.addEventListener("click", () => {
+    runTopicAnalysis(elements.tryExampleBtn.dataset.topic, [], { autoMatch: true });
+  });
   elements.addChipBtn.addEventListener("click", addChipFromInput);
   elements.addChipInput.addEventListener("keyup", (event) => {
     if (event.key === "Enter") {
@@ -186,6 +191,9 @@ function updateAnalyzeButtonState() {
   const hasText = textValue.trim().length > 0;
   const hasFiles = elements.fileUpload.files && elements.fileUpload.files.length > 0;
   elements.analyzeBtn.disabled = !(hasText || hasFiles) || state.isAnalyzing;
+  if (elements.tryExampleBtn) {
+    elements.tryExampleBtn.disabled = state.isAnalyzing || state.isMatching;
+  }
 }
 
 function setView(target) {
@@ -197,27 +205,32 @@ function setView(target) {
   }
 }
 
-async function handleAnalyze(event) {
+function handleAnalyze(event) {
   event.preventDefault();
-  if (state.isAnalyzing) return;
+  return runTopicAnalysis(
+    elements.topicInput.value || "",
+    elements.fileUpload.files || [],
+  );
+}
 
-  const topicText = elements.topicInput.value || "";
+async function runTopicAnalysis(topicText, files, { autoMatch = false } = {}) {
+  if (state.isAnalyzing || state.isMatching) return;
+
   const trimmedText = topicText.trim();
-  const files = elements.fileUpload.files || [];
   const hasFiles = files.length > 0;
   if (!trimmedText && !hasFiles) {
     showToast("Legg inn en kort beskrivelse eller last opp filer før du analyserer.", "warning");
     return;
   }
 
-  state.topicText = topicText;
+  state.selectedDepartment = autoMatch ? "" : elements.departmentFilter.value;
   state.isAnalyzing = true;
   updateAnalyzeButtonState();
   elements.analyzeBtn.textContent = "Analyserer…";
 
   try {
     const formData = new FormData();
-    formData.append("text", state.topicText);
+    formData.append("text", topicText);
     if (state.selectedDepartment) {
       formData.append("department", state.selectedDepartment);
     }
@@ -247,11 +260,16 @@ async function handleAnalyze(event) {
     const data = await response.json();
     state.themes = data.themes || [];
     state.normalizedPreview = data.normalizedPreview || "";
+    state.analyzedTopic = trimmedText || state.normalizedPreview;
 
     renderThemes();
     elements.normalizedPreview.textContent = state.normalizedPreview || "Ingen data ennå.";
-    setView("themes");
-    showToast("Temaer analysert. Gjennomgå før matching.");
+    if (autoMatch) {
+      await fetchMatches();
+    } else {
+      setView("themes");
+      showToast("Temaer analysert. Gjennomgå før matching.");
+    }
   } catch (error) {
     console.error("Analyse mislyktes:", error);
     showToast(error.message || "Noe gikk galt under analysen.", "error");
@@ -418,9 +436,48 @@ function renderResults() {
         <a class="btn-text" href="${result.profile_url}" target="_blank" rel="noopener">Åpne profil</a>
       </div>
     `;
+    const firstCitation = result.citations?.find((citation) => citation.snippet);
+    const evidence = document.createElement("div");
+    evidence.className = "result-evidence";
+    if (firstCitation) {
+      evidence.append(createEvidenceExcerpt(firstCitation));
+    } else {
+      const empty = document.createElement("p");
+      empty.textContent = "Ingen kildeutdrag tilgjengelig.";
+      evidence.append(empty);
+    }
+    card.querySelector(".result-why").after(evidence);
     elements.resultsList.appendChild(card);
   });
+}
 
+function createEvidenceExcerpt(citation) {
+  const figure = document.createElement("figure");
+  figure.className = "evidence-excerpt";
+  const caption = document.createElement("figcaption");
+  caption.textContent = "Kildeutdrag: ";
+  const source = citation.title || "Kilde";
+  let url;
+  try {
+    url = new URL(citation.url, window.location.origin);
+  } catch {
+    url = null;
+  }
+  if (citation.url && url && ["http:", "https:"].includes(url.protocol)) {
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.textContent = source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    caption.append(link);
+  } else {
+    caption.append(source);
+  }
+
+  const quote = document.createElement("blockquote");
+  quote.textContent = citation.snippet;
+  figure.append(caption, quote);
+  return figure;
 }
 
 function handleResultsClick(event) {
@@ -554,17 +611,9 @@ function openSourcesModal(resultId) {
     return;
   }
   elements.modalTitle.textContent = `Kilder brukt for: ${result.name}`;
-  elements.modalBody.innerHTML = result.citations
-    .map(
-      (citation) => `
-      <div class="modal-citation">
-        <h4>${citation.id} ${citation.title}</h4>
-        <p>${citation.snippet}</p>
-        <a href="${citation.url}" target="_blank" rel="noopener">Åpne lenke</a>
-      </div>
-    `
-    )
-    .join("");
+  elements.modalBody.replaceChildren(
+    ...result.citations.map(createEvidenceExcerpt),
+  );
   elements.modalBackdrop.classList.add("active");
   elements.modalBackdrop.setAttribute("aria-hidden", "false");
 }
@@ -620,7 +669,7 @@ async function exportShortlist(format) {
       body: JSON.stringify({
         format,
         metadata: {
-          topic: state.topicText,
+          topic: state.analyzedTopic,
           department: state.selectedDepartment,
           themes: state.themes,
         },
