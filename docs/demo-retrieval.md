@@ -37,9 +37,15 @@ The recorded run used Linux / Python 3.12, CPU PyTorch 2.6.0, SentenceTransforme
 3.0.1, Transformers 4.48.3, and this pinned model:
 [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42).
 
-Use an environment with the embedding dependencies installed
-(`requirements.txt`). The initial download is separate from evaluation and
-contains only model files, not the corpus or queries:
+Use the optional benchmark dependency list. The recorded Linux CPU setup was:
+
+```sh
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-benchmark.txt
+```
+
+The initial download is separate from evaluation and contains only model files,
+not the corpus or queries:
 
 ```sh
 hf download sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
